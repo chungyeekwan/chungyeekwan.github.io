@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Paw · 数学喵喵</title>
-<meta name="description" content="Explore math with Miso in Meow Catch and Meow Match. Game information, parent support and privacy.">
+<title>Chung Yee Kwan · Games · 游戏</title>
+<meta name="description" content="Children’s games by Chung Yee Kwan. Meet Miso and practice math with Math Paw.">
 <link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
@@ -23,18 +23,27 @@ small{font-size:14px;font-weight:bold;color:#446583}
 aside{padding:30px 5px 20px}
 footer{border-top:1px solid #a4ccdf;padding-top:18px;font-size:15px}
 a{color:#16537f;text-underline-offset:4px;overflow-wrap:anywhere}
+
+header{letter-spacing:-.5px}
+.hero{padding:clamp(48px,9vw,88px) 0 52px;text-align:left}
+.hero h1{margin:0 0 18px;font-size:clamp(38px,6vw,58px);max-width:660px;line-height:1.14}
+.hero p{margin:0;max-width:580px}
+.game{display:flex;align-items:center;gap:clamp(24px,5vw,44px);background:#fffdf8;border-radius:30px;padding:clamp(22px,5vw,40px);margin:12px 0 36px;color:inherit;text-decoration:none;box-shadow:0 7px #8abbd844;transition:transform .18s}
+.game:hover{transform:translateY(-3px)}
+.game img{width:clamp(110px,22vw,176px)}
+.game h3{font-size:32px;line-height:1.15;margin:6px 0 12px}
+.cta{display:inline-block;background:#225887;color:white;border-radius:32px;padding:10px 22px;margin-top:20px;font-weight:700}
+@media(max-width:540px){.game{flex-direction:column;align-items:flex-start}.hero{padding:36px 0}header{font-size:17px}button{padding:6px 12px}}
 </style>
 <main>
-<header>🐾 Math Paw <button id="lang" type="button">简体中文</button></header>
-<section><img src="icon.png" width="512" height="512" alt="Miso"><h1 data-zh="数学喵喵">Math Paw</h1>
-<p data-zh="和小猫 Miso 一起玩毛球，在游戏中练习数学。">Play with Miso the kitten and practice math, one yarn ball at a time.</p></section>
-<div class="grid">
-<article><small>01</small><h2 data-zh="喵喵接毛球">Meow Catch</h2><p data-zh="算出答案，轻点正确的毛球，看 Miso 跳起来接住它！">Solve the problem and tap the yarn ball with the right answer. Watch Miso leap up to catch it!</p></article>
-<article><small>02</small><h2 data-zh="喵喵找毛球">Meow Match</h2><p data-zh="看看每只小猫的算式，画线连到写着正确答案的毛球。">Solve each kitten’s math problem, then draw a line to the yarn ball with the matching answer.</p></article>
-</div>
-<aside><h2 data-zh="家长帮助">For parents</h2>
-<p data-zh="前几关可免费体验。一次购买即可移除广告，解锁全部关卡以及后续新增的玩法与关卡。">Try the first levels for free. A one-time purchase removes ads and unlocks all levels, including future games and levels.</p>
-<p data-zh="如需帮助，请由家长联系下方邮箱，无需提供孩子的个人资料。">For help, a parent or guardian can email us below. Please leave out children’s personal information.</p></aside>
+<header>Chung Yee Kwan <button id="lang" type="button">简体中文</button></header>
+<section class="hero"><h1 data-zh="给小朋友做的益智游戏">Learning games for kids</h1>
+<p data-zh="你好，我是 Chung Yee Kwan。我喜欢把练习题变成小游戏，让孩子们在玩耍中试一试、想一想，再按自己的节奏继续。">Hi, I’m Chung Yee Kwan. I turn practice problems into little games where children can try an idea, see what happens and learn at their own pace.</p></section>
+<h2 data-zh="我的游戏">My games</h2>
+<a class="game" href="/mathpaw/"><img src="/icon.png" width="512" height="512" alt="Miso">
+<div><small data-zh="数学练习 · 中英文">Math practice · English &amp; Chinese</small>
+<h3 data-zh="数学喵喵">Math Paw</h3><p data-zh="帮小猫 Miso 扑向正确的毛球，或画线把每只小猫和答案连起来。">Help Miso catch the yarn ball with the right answer, or draw a line to match each kitten to its answer.</p>
+<span class="cta" data-zh="了解游戏 →">Explore Math Paw →</span></div></a>
 <footer><a href="mailto:chichikorita1@gmail.com">chichikorita1@gmail.com</a><a href="https://sites.google.com/view/math-paw-privacy-policy" data-zh="隐私政策">Privacy policy</a></footer>
 </main>
 <script>
@@ -44,8 +53,8 @@ function render(zh){
 document.documentElement.lang=zh?'zh-CN':'en';
 items.forEach(el=>el.textContent=zh?el.dataset.zh:el.dataset.en);
 btn.textContent=zh?'English':'简体中文';
-btn.onclick=()=>render(!zh);
+btn.onclick=()=>{render(!zh);try{sessionStorage.setItem('lang',zh?'en':'zh')}catch{}};
 }
-render(/^zh/i.test(navigator.language));
+let lang=navigator.language;try{lang=sessionStorage.getItem('lang')||lang}catch{}render(/^zh/i.test(lang));
 </script>
 </html>
