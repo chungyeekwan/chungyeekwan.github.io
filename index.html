@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chung Yee Kwan · Games · 游戏</title>
-<meta name="description" content="Children’s games by Chung Yee Kwan. Meet Miso and practice math with Math Paw.">
+<title>Learning games for kids · 儿童益智游戏</title>
+<meta name="description" content="Play and learn with Math Paw.">
 <link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ a{color:#16537f;text-underline-offset:4px;overflow-wrap:anywhere}
 
 header{letter-spacing:-.5px}
 .hero{padding:clamp(48px,9vw,88px) 0 52px;text-align:left}
-.hero h1{margin:0 0 18px;font-size:clamp(38px,6vw,58px);max-width:660px;line-height:1.14}
+.hero h1{margin:0;font-size:clamp(38px,6vw,58px);max-width:660px;line-height:1.14}
 .hero p{margin:0;max-width:580px}
 .game{display:flex;align-items:center;gap:clamp(24px,5vw,44px);background:#fffdf8;border-radius:30px;padding:clamp(22px,5vw,40px);margin:12px 0 36px;color:inherit;text-decoration:none;box-shadow:0 7px #8abbd844;transition:transform .18s}
 .game:hover{transform:translateY(-3px)}
@@ -36,15 +36,13 @@ header{letter-spacing:-.5px}
 @media(max-width:540px){.game{flex-direction:column;align-items:flex-start}.hero{padding:36px 0}header{font-size:17px}button{padding:6px 12px}}
 </style>
 <main>
-<header>Chung Yee Kwan <button id="lang" type="button">简体中文</button></header>
-<section class="hero"><h1 data-zh="给小朋友做的益智游戏">Learning games for kids</h1>
-<p data-zh="你好，我是 Chung Yee Kwan。我喜欢把练习题变成小游戏，让孩子们在玩耍中试一试、想一想，再按自己的节奏继续。">Hi, I’m Chung Yee Kwan. I turn practice problems into little games where children can try an idea, see what happens and learn at their own pace.</p></section>
-<h2 data-zh="我的游戏">My games</h2>
+<header><span data-zh="游戏列表">Games</span><button id="lang" type="button">简体中文</button></header>
+<section class="hero"><h1 data-zh="边玩边学">Play and learn</h1></section>
 <a class="game" href="/mathpaw/"><img src="/icon.png" width="512" height="512" alt="Miso">
 <div><small data-zh="数学练习 · 中英文">Math practice · English &amp; Chinese</small>
 <h3 data-zh="数学喵喵">Math Paw</h3><p data-zh="帮小猫 Miso 扑向正确的毛球，或画线把每只小猫和答案连起来。">Help Miso catch the yarn ball with the right answer, or draw a line to match each kitten to its answer.</p>
 <span class="cta" data-zh="了解游戏 →">Explore Math Paw →</span></div></a>
-<footer><a href="mailto:chichikorita1@gmail.com">chichikorita1@gmail.com</a><a href="https://sites.google.com/view/math-paw-privacy-policy" data-zh="隐私政策">Privacy policy</a></footer>
+<footer><a href="mailto:chichikorita1@gmail.com" data-zh="联系支持">Contact support</a><a href="https://sites.google.com/view/math-paw-privacy-policy" data-zh="隐私政策">Privacy policy</a></footer>
 </main>
 <script>
 const btn=document.getElementById('lang'),items=[...document.querySelectorAll('[data-zh]')];
