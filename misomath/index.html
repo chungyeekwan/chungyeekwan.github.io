@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miso Math · 数学喵喵</title>
+<meta name="description" content="Explore math with Miso in Meow Catch and Meow Match. Game information, parent support and privacy.">
+<link rel="icon" href="/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#233f60;background:radial-gradient(ellipse at 80% 8%,#fff8de,transparent 36%),linear-gradient(145deg,#c8eaff,#edf8ff 66%,#cceaf9);font:17px/1.65 ui-rounded,'Avenir Next','PingFang SC',system-ui,sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:26px 20px 50px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:800;font-size:20px}
+button{cursor:pointer;border:1px solid #abcfe6;background:#ffffffaa;color:inherit;padding:9px 18px;border-radius:30px;font:inherit;font-size:15px}
+section{text-align:center;padding:40px 0 32px}
+img{border-radius:26%;width:clamp(128px,24vw,184px);height:auto;box-shadow:0 10px 22px #29577c22;transform:rotate(-5deg)}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.12;letter-spacing:-.04em;margin:22px 0 12px}
+p,h2{margin:0}section p{max-width:520px;margin:auto}h2{font-size:22px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px}
+article{background:#fffdfa;padding:26px;border-radius:28px;box-shadow:0 6px #80bad033}
+article+article{background:#fff4db}
+small{font-size:14px;font-weight:bold;color:#446583}
+aside{padding:30px 5px 20px}
+footer{border-top:1px solid #a4ccdf;padding-top:18px;font-size:15px}
+a{color:#16537f;text-underline-offset:4px;overflow-wrap:anywhere}
+</style>
+<main>
+<header><a href="/" data-zh="← 游戏列表">← All games</a> <button id="lang" type="button">简体中文</button></header>
+<section><img src="/icon.png" width="512" height="512" alt="Miso"><h1 data-zh="数学喵喵">Miso Math</h1>
+<p data-zh="和小猫 Miso 一起玩毛球，在游戏中练习数学。">Play with Miso the kitten and practice math, one yarn ball at a time.</p></section>
+<div class="grid">
+<article><small>01</small><h2 data-zh="喵喵接毛球">Meow Catch</h2><p data-zh="算出答案，轻点正确的毛球，看 Miso 跳起来接住它！">Solve the problem and tap the yarn ball with the right answer. Watch Miso leap up to catch it!</p></article>
+<article><small>02</small><h2 data-zh="喵喵找毛球">Meow Match</h2><p data-zh="看看每只小猫的算式，画线连到写着正确答案的毛球。">Solve each kitten’s math problem, then draw a line to the yarn ball with the matching answer.</p></article>
+</div>
+<aside><h2 data-zh="家长帮助">For parents</h2>
+<p data-zh="前几关可免费体验。一次购买即可移除广告，解锁全部关卡以及后续新增的玩法与关卡。">Try the first levels for free. A one-time purchase removes ads and unlocks all levels, including future games and levels.</p>
+<p data-zh="如需帮助，请由家长联系下方邮箱，无需提供孩子的个人资料。">For help, a parent or guardian can email us below. Please leave out children’s personal information.</p></aside>
+<footer><a href="mailto:chichikorita1@gmail.com">chichikorita1@gmail.com</a><a href="/misomath/privacy/" data-zh="隐私政策">Privacy policy</a></footer>
+</main>
+<script>
+const btn=document.getElementById('lang'),items=[...document.querySelectorAll('[data-zh]')];
+items.forEach(el=>el.dataset.en=el.textContent);
+function render(zh){
+document.documentElement.lang=zh?'zh-CN':'en';
+items.forEach(el=>el.textContent=zh?el.dataset.zh:el.dataset.en);
+btn.textContent=zh?'English':'简体中文';
+btn.onclick=()=>{render(!zh);try{sessionStorage.setItem('lang',zh?'en':'zh')}catch{}};
+}
+let lang=navigator.language;try{lang=sessionStorage.getItem('lang')||lang}catch{}render(/^zh/i.test(lang));
+</script>
+</html>
